@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吴治君 — MCN高级运营 / Data-Driven Operations</title>
+  <meta name="description" content="吴治君的个人网站 — 数据驱动的MCN高级运营，专注于内容增长与出海运营。Data-driven senior MCN operations, focused on content growth & global operations.">
+  <style>
+    /* ===== Fonts ===== */
+    @font-face {
+      font-family: 'Geist';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Geist';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'Geist Mono';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+    }
+
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Geist', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ===== Container ===== */
+    .container {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      color: #fff;
+    }
+    .nav-logo .dollar { color: #4ade80; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #888;
+      transition: color 0.2s;
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-links a.active { border-bottom: 1px solid #4ade80; padding-bottom: 2px; }
+
+    /* ===== Section Spacing ===== */
+    section { padding: 80px 0; }
+    .section-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 0 24px;
+    }
+
+    /* ===== Bilingual: en-text secondary color ===== */
+    .en-text {
+      color: #666;
+      font-size: 0.85em;
+      display: block;
+    }
+    .hero-sub-en {
+      color: #555;
+      font-size: 0.55em;
+      font-weight: 400;
+    }
+
+    /* ===== Hero ===== */
+    .hero { padding-top: 136px; padding-bottom: 60px; }
+    .hero-greeting {
+      font-size: clamp(28px, 6vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .hero-greeting-en {
+      font-size: clamp(14px, 3vw, 20px);
+      font-weight: 400;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .hero-decorator {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .hero-roles { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .hero-role-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #ccc;
+      background: rgba(255,255,255,0.03);
+    }
+    .hero-subtitle {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .hero-subtitle-en {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+    .hero-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+    .hero-domain-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 10px;
+    }
+    .hero-location {
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 16px;
+    }
+    .hero-mantra {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* Terminal Status Bar */
+    .terminal-bar {
+      margin-top: 36px;
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 16px 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .terminal-prompt { color: #4ade80; margin-bottom: 12px; }
+    .terminal-prompt .user { color: #60a5fa; }
+    .terminal-prompt .sep { color: #888; }
+    .terminal-prompt .path { color: #fbbf24; }
+    .terminal-metrics { display: flex; flex-direction: column; gap: 8px; }
+    .terminal-metric { display: flex; align-items: center; gap: 12px; }
+    .terminal-metric .label { color: #888; min-width: 36px; }
+    .terminal-metric .bar-container { flex: 1; display: flex; gap: 1px; }
+    .terminal-metric .bar-segment {
+      height: 14px; flex: 1; border-radius: 2px; transition: background 0.3s;
+    }
+    .bar-segment.filled { background: #4ade80; }
+    .bar-segment.empty { background: rgba(255,255,255,0.06); }
+    .terminal-metric .pct { color: #ccc; min-width: 36px; text-align: right; }
+    .terminal-net { display: flex; gap: 16px; margin-top: 4px; }
+    .terminal-net .net-item { font-size: 11px; color: #888; }
+    .terminal-net .net-item .arrow { color: #4ade80; }
+    .terminal-net .net-item .arrow.down { color: #f87171; }
+
+    /* ===== Section Headers ===== */
+    .section-header {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 40px;
+    }
+    .section-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #555;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .section-title-cn {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .section-title-en {
+      font-size: 13px;
+      color: #555;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .section-line {
+      flex: 1;
+      border: none;
+      border-top: 1px dashed rgba(255,255,255,0.1);
+    }
+    .section-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 32px;
+    }
+
+    /* ===== Projects Carousel ===== */
+    .carousel-outer {
+      position: relative;
+      padding: 0 52px;
+    }
+    .carousel-wrapper {
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform;
+    }
+    .project-card {
+      min-width: 100%;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 28px;
+      background: #0d0d0d;
+      transition: border-color 0.3s;
+    }
+    .project-card:hover {
+      border-color: rgba(255,255,255,0.18);
+    }
+    .carousel-dots {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 20px;
+    }
+    .carousel-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .carousel-dot.active { background: #4ade80; }
+    .carousel-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px;
+      background: rgba(10,10,10,0.9);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 6px;
+      color: #888;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .carousel-arrow:hover { background: rgba(10,10,10,1); border-color: rgba(255,255,255,0.3); color: #fff; }
+    .carousel-arrow.prev { left: 0; }
+    .carousel-arrow.next { right: 0; }
+    .carousel-paused .carousel-track { transition: none; }
+    .project-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .project-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .project-name-en {
+      font-size: 13px;
+      color: #555;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 10px;
+    }
+    .project-desc {
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.7;
+      margin-bottom: 4px;
+    }
+    .project-desc-en {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .project-tech { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tech-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: rgba(74, 222, 128, 0.08);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.15);
+    }
+    .project-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #60a5fa;
+      transition: color 0.2s;
+    }
+    .project-link:hover { color: #93c5fd; }
+    .project-link .arrow { font-size: 11px; }
+
+    /* ===== Horizontal Timeline ===== */
+    .timeline-scroll {
+      overflow-x: auto;
+      padding-bottom: 20px;
+      margin: 0 -24px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .timeline-scroll.no-scrollbar { }
+    .timeline-h {
+      display: flex;
+      position: relative;
+      min-width: max-content;
+      padding: 40px 0 20px;
+    }
+    .timeline-h::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 0; right: 0;
+      height: 2px;
+      background: rgba(255,255,255,0.08);
+    }
+    .timeline-node {
+      position: relative;
+      width: 220px;
+      flex-shrink: 0;
+      padding: 0 16px;
+    }
+    .timeline-node::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 50%;
+      transform: translateX(-50%);
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #4ade80;
+      z-index: 2;
+    }
+    .timeline-node.future::before { background: #555; }
+    .timeline-node-above .timeline-card {
+      margin-top: 0;
+      margin-bottom: 60px;
+    }
+    .timeline-node-below .timeline-card {
+      margin-top: 60px;
+      margin-bottom: 0;
+    }
+    .timeline-card {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 16px;
+      background: #0d0d0d;
+      transition: border-color 0.3s;
+    }
+    .timeline-card:hover { border-color: rgba(255,255,255,0.18); }
+    .timeline-node .timeline-year {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+    .timeline-node.future .timeline-year { color: #555; }
+    .timeline-node .timeline-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+    .timeline-node.future .timeline-title { color: #888; }
+    .timeline-node .timeline-sub {
+      font-size: 11px;
+      color: #777;
+      margin-bottom: 6px;
+    }
+    .timeline-node .timeline-detail {
+      font-size: 12px;
+      color: #999;
+      line-height: 1.6;
+    }
+    .timeline-node .timeline-detail-en {
+      font-size: 10px;
+      color: #666;
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+    .timeline-node.future { opacity: 0.5; }
+
+    /* Timeline scrollbar hint */
+    .timeline-scroll-hint {
+      text-align: center;
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #444;
+    }
+    @media (max-width: 640px) {
+      .timeline-node { width: 180px; padding: 0 10px; }
+    }
+
+    /* ===== Content Hub ===== */
+    .content-tabs { display: flex; gap: 4px; margin-bottom: 24px; }
+    .content-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 6px 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      background: transparent;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .content-tab:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+    .content-tab.active {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border-color: rgba(255,255,255,0.2);
+    }
+    .content-list { display: none; flex-direction: column; gap: 12px; }
+    .content-list.active { display: flex; }
+    .content-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      transition: color 0.2s;
+      gap: 12px;
+    }
+    .content-item:hover { color: #fff; }
+    .content-item .date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #555;
+      min-width: 80px;
+    }
+    .content-item .title-cn { font-size: 14px; color: #ccc; }
+    .content-item .title-en { font-size: 11px; color: #555; }
+
+    /* ===== Curated Feed ===== */
+    .feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 24px;
+    }
+    .feed-col h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #4ade80;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .feed-col ul { display: flex; flex-direction: column; gap: 8px; }
+    .feed-col li, .feed-col li a {
+      font-size: 13px;
+      color: #999;
+      transition: color 0.2s;
+      cursor: pointer;
+      display: block;
+    }
+    .feed-col li .en {
+      font-size: 11px;
+      color: #555;
+      display: block;
+    }
+    .feed-col li:hover, .feed-col li a:hover { color: #fff; }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 60px 0 40px;
+      text-align: center;
+    }
+    .footer-credit {
+      font-size: 12px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .credit-flipper {
+      display: inline-block;
+      vertical-align: bottom;
+      overflow: hidden;
+      height: 1.25em;
+      width: 140px;
+      text-align: left;
+    }
+    .credit-flipper-track {
+      animation: credit-scroll 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+    .credit-flipper:hover .credit-flipper-track { animation-play-state: paused; }
+    .credit-flipper-item {
+      height: 1.25em;
+      line-height: 1.25em;
+      color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    @keyframes credit-scroll {
+      0%, 20% { transform: translateY(0); }
+      25%, 45% { transform: translateY(-1.25em); }
+      50%, 70% { transform: translateY(-2.5em); }
+      75%, 95% { transform: translateY(-3.75em); }
+      100% { transform: translateY(0); }
+    }
+    .footer-links {
+      display: flex; justify-content: center; gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #888;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy {
+      margin-top: 24px;
+      font-size: 11px;
+      color: #444;
+    }
+
+    /* ===== Blinking Cursor ===== */
+    .cursor::after {
+      content: '▊';
+      animation: blink 1s step-end infinite;
+      color: #4ade80;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      section { padding: 48px 0; }
+      .hero { padding-top: 100px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 11px; }
+      .feed-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .content-item { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .carousel-outer { padding: 0 36px; }
+      .carousel-arrow { width: 28px; height: 28px; font-size: 12px; }
+      .carousel-arrow.prev { left: 0; }
+      .carousel-arrow.next { right: 0; }
+      .timeline-node { width: 180px; padding: 0 10px; }
+      .project-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation 导航栏 -->
+  <nav>
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <span class="dollar">$</span> wuzhijun<span class="cursor"></span>
+      </a>
+      <div class="nav-links">
+        <a href="#home" class="active">[首页 / Home]</a>
+        <a href="#projects">[项目 / Projects]</a>
+        <a href="#timeline">[历程 / Story]</a>
+        <a href="#content">[仓库 / Database]</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <p class="hero-greeting">你好，我是<br>吴治君</p>
+        <p class="hero-greeting-en">HI, THIS IS WU ZHIJUN</p>
+        <p class="hero-decorator">━━━━━━━━━━━━━━━━━━━━━━━━━━━</p>
+        <div class="hero-roles">
+          <span class="hero-role-tag">数据运营 · Data Operations</span>
+          <span class="hero-role-tag">MCN 高级运营 · Senior Operations</span>
+          <span class="hero-role-tag">出海增长 · Global Growth</span>
+        </div>
+        <p class="hero-subtitle">欢迎来到我的世界</p>
+        <p class="hero-subtitle-en">WELCOME TO MY WORLD</p>
+        <p class="hero-domain">数据驱动 × 内容增长 × 出海运营</p>
+        <p class="hero-domain-en">DATA-DRIVEN GROWTH &amp; GLOBAL OPERATIONS</p>
+        <p class="hero-location">现居 长沙，中国 · Based in Changsha, CN</p>
+        <p class="hero-mantra"># 数据不说谎 — Data doesn't lie.</p>
+
+        <!-- 个人数据仪表盘 · Personal Data Dashboard -->
+        <div class="terminal-bar">
+          <div class="terminal-prompt">
+            <span class="user">wuzhijun</span><span class="sep">@</span><span class="path">huihuo-mcn</span><span class="sep">:~$ </span>dashboard
+          </div>
+          <div class="terminal-metrics">
+            <div class="terminal-metric">
+              <span class="label">内容矩阵</span>
+              <span class="bar-container" title="孵化账号 50+，其中 10 万+ 粉丝账号 20 个">
+                <span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment empty"></span>
+              </span>
+              <span class="pct">50+ 账号</span>
+            </div>
+            <div class="terminal-metric">
+              <span class="label">数据效率</span>
+              <span class="bar-container" title="数据调用从 3 小时缩短至 1 分钟，效率提升 180 倍">
+                <span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span>
+              </span>
+              <span class="pct">180x</span>
+            </div>
+            <div class="terminal-metric">
+              <span class="label">工具复用</span>
+              <span class="bar-container" title="部门工具复用率 90%，累计节省沟通成本 200+ 小时/月">
+                <span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment filled"></span><span class="bar-segment empty"></span>
+              </span>
+              <span class="pct">90%</span>
+            </div>
+          </div>
+          <div class="terminal-net">
+            <span class="net-item"><span class="arrow">▲</span> 矩阵年流量 17亿+ / 抖音&amp;小红书</span>
+            <span class="net-item"><span class="arrow down">▼</span> TikTok 数据复盘体系</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">// 01</span>
+          <h2 class="section-title-cn">核心项目</h2>
+          <span class="section-title-en">Key Projects</span>
+          <hr class="section-line">
+        </div>
+
+        <div class="carousel-outer">
+          <button class="carousel-arrow prev" onclick="moveCarousel(-1)" aria-label="上一个项目">&lt;</button>
+          <div class="carousel-wrapper" id="projectCarousel">
+            <div class="carousel-track" id="carouselTrack">
+
+        <div class="project-card">
+          <p class="project-number">01 / 03</p>
+          <h3 class="project-name">部门级数据中台</h3>
+          <p class="project-name-en">Department Data Platform</p>
+          <p class="project-desc">
+            主导搭建全部门数据库系统，整合抖音/小红书平台历史数据，设计「账号-内容-商业」三级数据架构，完成 10 万+ 条历史数据清洗与标签化，实现关键数据一键查询，数据调用时效从 3 小时缩短至 1 分钟。
+          </p>
+          <p class="project-desc-en">
+            Built a department-wide database integrating Douyin &amp; RED platform data with a 3-tier "Account-Content-Commercial" architecture. Cleaned 100K+ historical data records, reducing query time from 3 hours to 1 minute.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">飞书多维表格</span>
+            <span class="tech-badge">Excel建模</span>
+            <span class="tech-badge">飞瓜数据</span>
+            <span class="tech-badge">自动化</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <p class="project-number">02 / 03</p>
+          <h3 class="project-name">商务爆款案例库 & 智能定价系统</h3>
+          <p class="project-name-en">Case Library &amp; Smart Pricing System</p>
+          <p class="project-desc">
+            开发「商务爆款案例库」及「关键词提词率分析系统」，覆盖 5000+ 案例数据，商务合作方案产出效率提升 60%。开发「阶梯式定价模型」结合账号打分系统，推动定价准确率提升 40%。日均使用量 200+ 次。
+          </p>
+          <p class="project-desc-en">
+            Developed a case library with 5000+ entries and a keyword analytics system, boosting proposal efficiency by 60%. Built a tiered pricing model with account scoring, improving pricing accuracy by 40%. 200+ daily active users.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">数据建模</span>
+            <span class="tech-badge">飞书平台</span>
+            <span class="tech-badge">归因分析</span>
+            <span class="tech-badge">SOP标准化</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <p class="project-number">03 / 03</p>
+          <h3 class="project-name">TikTok 数据驱动复盘体系 &amp; 出海内容运营</h3>
+          <p class="project-name-en">Data-Driven Retrospective System &amp; Global Content Ops (@wegoviral16)</p>
+          <p class="project-desc">
+            核心成果是一套可复用的数据复盘方法论：设计视频四层分层评估模型（爆款/潜力/普通/低效），以播放量为漏斗入口、完播率+观看时长为质量锚点，结合人工诊断替代纯数据排序。首期 19 条视频全量复盘（16,000+ 播放）中，通过 A/B 对照实验识别出 Bieber 系列为流量引擎（均播 1,120，互动率 8%~19%）、韩综/催眠等选题水土不服；验证「播放量高 ≠ 内容成功」—— EXO 视频播放全量最高（1,403）但完播仅 0.1%，而 Kendall 视频播放 442 却完播 6.3% 全场最佳。同步建立累计视频数据库（video-history.csv）追踪跨期趋势，系统性分析 7 种脚本框架的表现差异指导后续选题决策。
+          </p>
+          <p class="project-desc-en">
+            Built a reusable data retrospective methodology: 4-tier video evaluation model using views as funnel entry + completion rate &amp; watch time as quality anchors, combined with human diagnosis. Full retrospective on 19 videos (16K+ views) using A/B testing framework — identified Bieber series as traffic engine (avg 1,120 views, 8%~19% engagement) and invalidated underperforming topics. Key insight: EXO video hit 1,403 views (highest) but only 0.1% completion, while Kendall video at 442 views achieved 6.3% completion (best). Established cumulative video database for cross-period trend analysis.
+          </p>
+          <div class="project-tech">
+            <span class="tech-badge">分层评估模型</span>
+            <span class="tech-badge">A/B 对照实验</span>
+            <span class="tech-badge">完播率质量体系</span>
+            <span class="tech-badge">脚本框架分析</span>
+            <span class="tech-badge">SOP标准化</span>
+            <span class="tech-badge">AI翻译本地化</span>
+          </div>
+        </div>
+
+          </div><!-- .carousel-track -->
+        </div><!-- .carousel-wrapper -->
+          <button class="carousel-arrow next" onclick="moveCarousel(1)" aria-label="下一个项目">&gt;</button>
+        </div><!-- .carousel-outer -->
+
+        <div class="carousel-dots" id="carouselDots">
+          <button class="carousel-dot active" data-index="0"></button>
+          <button class="carousel-dot" data-index="1"></button>
+          <button class="carousel-dot" data-index="2"></button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Timeline Section -->
+    <section id="timeline">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">// 02</span>
+          <h2 class="section-title-cn">职业历程</h2>
+          <span class="section-title-en">Career Story</span>
+          <hr class="section-line">
+        </div>
+        <p class="section-subtitle">
+          数据运营 / MCN / 出海增长 · Data Ops / MCN / Global Growth
+        </p>
+
+        <div class="timeline-scroll no-scrollbar">
+          <div class="timeline-h">
+
+            <div class="timeline-node timeline-node-above">
+              <div class="timeline-card">
+                <p class="timeline-year">2019.06</p>
+                <h4 class="timeline-title">求学 · 本科</h4>
+                <p class="timeline-sub">湖南农业大学 · Hunan Agricultural University</p>
+                <p class="timeline-detail">
+                  本科毕业，为后续运营与数据分析职业生涯打下基础。
+                </p>
+                <p class="timeline-detail-en">
+                  Bachelor's degree, laying the foundation for a career in operations and data analytics.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-node timeline-node-below">
+              <div class="timeline-card">
+                <p class="timeline-year">2019.07</p>
+                <h4 class="timeline-title">起步 · 运营专员</h4>
+                <p class="timeline-sub">湖南香四海 · Operations Specialist</p>
+                <p class="timeline-detail">
+                  独立运营微信公众号，通过用户画像分析优化转化率从 1.2% 提升至 3.8%。
+                </p>
+                <p class="timeline-detail-en">
+                  Drove conversion rate from 1.2% to 3.8% via user profiling and A/B testing.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-node timeline-node-above">
+              <div class="timeline-card">
+                <p class="timeline-year">2020.09</p>
+                <h4 class="timeline-title">进阶 · 工作室负责人</h4>
+                <p class="timeline-sub">头文科技 · Studio Lead</p>
+                <p class="timeline-detail">
+                  单月播放量从 2800 万提升至 1.7 亿（+507%），年营收超千万。
+                </p>
+                <p class="timeline-detail-en">
+                  Monthly views from 28M to 170M (+507%), 10M+ annual revenue.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-node timeline-node-below">
+              <div class="timeline-card">
+                <p class="timeline-year">2022.11</p>
+                <h4 class="timeline-title">深耕 · MCN 运营组长</h4>
+                <p class="timeline-sub">会火 MCN · Operations Team Lead</p>
+                <p class="timeline-detail">
+                  搭建部门数据中台，开发案例库与智能定价系统，方案效率提升 60%。
+                </p>
+                <p class="timeline-detail-en">
+                  Built data platform, case library &amp; pricing system. +60% efficiency.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-node timeline-node-above">
+              <div class="timeline-card">
+                <p class="timeline-year">至今</p>
+                <h4 class="timeline-title">开拓 · 高级运营 + 出海增长</h4>
+                <p class="timeline-sub">会火 MCN · Senior Operations</p>
+                <p class="timeline-detail">
+                  负责部门全链路数据 + TikTok 出海运营，搭建复盘体系，探索跨境增长模型。
+                </p>
+                <p class="timeline-detail-en">
+                  Full data operations + TikTok global ops, building review frameworks &amp; cross-border growth.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-node timeline-node-below future">
+              <div class="timeline-card">
+                <p class="timeline-year">未来 · FUTURE</p>
+                <h4 class="timeline-title">未完待续 · To be continued...</h4>
+                <p class="timeline-sub">解锁新篇章 · Unlocking new chapters</p>
+                <p class="timeline-detail">持续构建数据驱动的运营体系，探索全球化内容分发的更多可能。</p>
+                <p class="timeline-detail-en">Building data-driven operations, exploring new frontiers in global distribution.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <p class="timeline-scroll-hint">← 横向滑动浏览 · Scroll horizontally →</p>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Content Hub -->
+    <section id="content">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">// 03</span>
+          <h2 class="section-title-cn">内容仓库</h2>
+          <span class="section-title-en">Database</span>
+          <hr class="section-line">
+        </div>
+
+        <div class="content-tabs">
+          <button class="content-tab active" data-tab="data">数据方法论 · DATA</button>
+          <button class="content-tab" data-tab="mcn">MCN运营 · MCN</button>
+          <button class="content-tab" data-tab="overseas">出海增长 · GLOBAL</button>
+        </div>
+
+        <div class="content-list active" id="tab-data">
+          <div class="content-item">
+            <span class="title-cn">从 3 小时到 1 分钟：数据中台搭建实战</span>
+            <span class="title-en">From 3 Hours to 1 Minute: Building a Data Platform</span>
+            <span class="date">2026.03</span>
+          </div>
+          <div class="content-item">
+            <span class="title-cn">「账号-内容-商业」三级数据架构设计</span>
+            <span class="title-en">Designing a 3-Tier "Account-Content-Commercial" Data Architecture</span>
+            <span class="date">2026.01</span>
+          </div>
+          <div class="content-item">
+            <span class="title-cn">阶梯式定价模型：用数据驱动商业决策</span>
+            <span class="title-en">Tiered Pricing Models: Data-Driven Commercial Decisions</span>
+            <span class="date">2025.11</span>
+          </div>
+        </div>
+
+        <div class="content-list" id="tab-mcn">
+          <div class="content-item">
+            <span class="title-cn">孵化 50+ 账号的底层方法论</span>
+            <span class="title-en">The Playbook Behind 50+ Account Incubations</span>
+            <span class="date">2026.02</span>
+          </div>
+          <div class="content-item">
+            <span class="title-cn">如何用「对标拆解+热点结合」提升选题命中率</span>
+            <span class="title-en">Competitor Analysis + Trend Integration for Content Strategy</span>
+            <span class="date">2025.12</span>
+          </div>
+          <div class="content-item">
+            <span class="title-cn">投流预算 7000 元打样 17 个案例的 AB 测试复盘</span>
+            <span class="title-en">AB Testing on a Budget: 17 Cases with 7000 RMB</span>
+            <span class="date">2025.10</span>
+          </div>
+        </div>
+
+        <div class="content-list" id="tab-overseas">
+          <div class="content-item">
+            <span class="title-cn">国内 MCN 内容如何适配 TikTok 海外市场</span>
+            <span class="title-en">Adapting Domestic MCN Content for TikTok Global</span>
+            <span class="date">2026.04</span>
+          </div>
+          <div class="content-item">
+            <span class="title-cn">跨境内容分发的本地化策略</span>
+            <span class="title-en">Localization Strategies for Cross-Border Content Distribution</span>
+            <span class="date">2026.02</span>
+          </div>
+          <div class="content-item">
+            <span class="title-cn">海外用户增长模型初探</span>
+            <span class="title-en">Exploring Overseas User Growth Models</span>
+            <span class="date">2025.12</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
+    <!-- Curated Feed -->
+    <section id="feed">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">// 04</span>
+          <h2 class="section-title-cn">信息摄入</h2>
+          <span class="section-title-en">Feed My Brain</span>
+          <hr class="section-line">
+        </div>
+
+        <div class="feed-grid">
+          <div class="feed-col">
+            <h4>01 — 关注 · Follow</h4>
+            <ul>
+              <li><a href="https://www.feigua.cn/" target="_blank">飞瓜数据<span class="en">Feigua Data</span></a></li>
+              <li><a href="https://www.caasdata.com/" target="_blank">卡思数据<span class="en">Caas Data</span></a></li>
+              <li><a href="https://www.tiktok.com/creator-portal/" target="_blank">TikTok Creator<span class="en">海外创作者生态</span></a></li>
+              <li><a href="https://www.yunying.org/" target="_blank">运营研究社<span class="en">Operations Research</span></a></li>
+              <li><a href="https://www.xiaohongshu.com/user/profile/5c9b3e0b0000000012031b5e" target="_blank">刀姐doris<span class="en">品牌营销</span></a></li>
+            </ul>
+          </div>
+          <div class="feed-col">
+            <h4>02 — 收听 · Listen</h4>
+            <ul>
+              <li><a href="https://www.xiaoyuzhoufm.com/podcast/5e7be3b9418a84a34e6b3b03" target="_blank">乱翻书<span class="en">科技商业播客</span></a></li>
+              <li><a href="https://www.xiaoyuzhoufm.com/podcast/5f2e5b1e418a84a34e0b1c3d" target="_blank">三五环<span class="en">互联网产品思考</span></a></li>
+              <li><a href="https://www.xiaoyuzhoufm.com/podcast/62a1b3e4a0f1c8001e3b2a1" target="_blank">出海就这<span class="en">出海方法论</span></a></li>
+              <li><a href="https://www.xiaoyuzhoufm.com/podcast/5e9f0b1c418a84a34e7a2b3" target="_blank">硅谷101<span class="en">科技前沿</span></a></li>
+            </ul>
+          </div>
+          <div class="feed-col">
+            <h4>03 — 浏览 · Watch</h4>
+            <ul>
+              <li><a href="https://creator.douyin.com/" target="_blank">抖音创作者学习中心<span class="en">Douyin Creator Academy</span></a></li>
+              <li><a href="https://trends.tiktok.com/" target="_blank">TikTok Trends<span class="en">海外热门趋势</span></a></li>
+              <li><a href="https://www.newrank.cn/" target="_blank">新榜<span class="en">Newrank — 新媒体数据</span></a></li>
+              <li><a href="https://36kr.com/" target="_blank">36氪<span class="en">36Kr — 商业科技</span></a></li>
+            </ul>
+          </div>
+          <div class="feed-col">
+            <h4>04 — 欣赏 · Love</h4>
+            <ul>
+              <li><a href="https://baike.baidu.com/item/%E4%BC%9A%E7%81%AB/67103421" target="_blank">会火<span class="en">Huihuo MCN</span></a></li>
+              <li><a href="https://www.bytedance.com/" target="_blank">字节跳动<span class="en">ByteDance</span></a></li>
+              <li><a href="https://www.notion.so/" target="_blank">Notion<span class="en">效率工具标杆</span></a></li>
+              <li><a href="https://www.feishu.cn/" target="_blank">飞书<span class="en">Lark — 协作平台</span></a></li>
+              <li><a href="https://www.apple.com.cn/" target="_blank">Apple<span class="en">产品哲学</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer 页脚 -->
+  <footer>
+    <div class="container">
+      <p class="footer-credit">
+        由 <span class="credit-flipper">
+          <span class="credit-flipper-track">
+            <span class="credit-flipper-item">DeepSeek V4 Pro</span>
+            <span class="credit-flipper-item">Claude Code</span>
+            <span class="credit-flipper-item">数据 &amp; 好奇心</span>
+            <span class="credit-flipper-item">DeepSeek V4 Pro</span>
+          </span>
+        </span> 构建
+      </p>
+      <div class="footer-links">
+        <a href="#">[GitHub]</a>
+        <a href="mailto:653874305@qq.com">[邮箱 · Email]</a>
+        <a href="javascript:void(0)" onclick="navigator.clipboard.writeText('wzj2024cy');this.textContent='[已复制 · Copied!]';setTimeout(()=>this.textContent='[微信 · WeChat: wzj2024cy]',2000)">[微信 · WeChat: wzj2024cy]</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 吴治君 · Wu Zhijun — 保留所有权利 · All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== 项目轮播 · Project Carousel =====
+    (function() {
+      const track = document.getElementById('carouselTrack');
+      const dots = document.querySelectorAll('#carouselDots .carousel-dot');
+      const wrapper = document.getElementById('projectCarousel');
+      let current = 0;
+      const total = dots.length;
+      let autoplay;
+      let isPaused = false;
+
+      function goTo(index) {
+        if (index < 0) index = total - 1;
+        if (index >= total) index = 0;
+        current = index;
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          goTo(parseInt(dot.dataset.index));
+          resetAutoplay();
+        });
+      });
+
+      window.moveCarousel = function(dir) {
+        goTo(current + dir);
+        resetAutoplay();
+      };
+
+      function startAutoplay() {
+        autoplay = setInterval(() => goTo(current + 1), 5000);
+      }
+
+      function resetAutoplay() {
+        clearInterval(autoplay);
+        if (!isPaused) startAutoplay();
+      }
+
+      wrapper.addEventListener('mouseenter', () => { isPaused = true; clearInterval(autoplay); });
+      wrapper.addEventListener('mouseleave', () => { isPaused = false; startAutoplay(); });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+      track.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 30) {
+          moveCarousel(diff > 0 ? 1 : -1);
+        }
+      });
+
+      startAutoplay();
+    })();
+
+    // 内容标签切换 · Content tab switching
+    document.querySelectorAll('.content-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.content-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.content-list').forEach(l => l.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // 滚动时导航高亮 · Nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+</html>
