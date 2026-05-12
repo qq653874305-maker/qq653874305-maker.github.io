@@ -439,6 +439,121 @@
       .timeline-node { width: 180px; padding: 0 10px; }
     }
 
+    /* ===== Methodology ===== */
+    .method-block {
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .method-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #4ade80;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .method-highlight {
+      font-size: 15px;
+      color: #e0e0e0;
+      line-height: 1.9;
+    }
+    .method-highlight-en {
+      font-size: 12px;
+      color: #555;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+    .method-module {
+      margin-bottom: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .method-module-head {
+      display: flex; align-items: baseline; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .method-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #4ade80;
+      background: rgba(74,222,128,0.08);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .method-module-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .method-flow {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #ccc;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .method-arrow { color: #4ade80; }
+    .method-grid {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .method-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #aaa;
+    }
+    .method-essence {
+      font-size: 12px; color: #666;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+    .method-tiers {
+      display: flex; gap: 8px; margin-bottom: 14px;
+    }
+    .tier {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+    .tier-hot { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    .tier-potential { background: rgba(250,204,21,0.1); color: #facc15; border: 1px solid rgba(250,204,21,0.2); }
+    .tier-normal { background: rgba(96,165,250,0.1); color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); }
+    .tier-low { background: rgba(136,136,136,0.1); color: #888; border: 1px solid rgba(136,136,136,0.15); }
+    .method-indicators { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .indicator {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12px;
+    }
+    .ind-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: #555;
+      min-width: 56px;
+    }
+    .ind-val {
+      font-weight: 700; color: #e0e0e0;
+      min-width: 100px;
+    }
+    .ind-val.main { color: #4ade80; }
+    .ind-val.quality { color: #facc15; }
+    .ind-note {
+      font-size: 10px; color: #555;
+    }
+    .method-insight {
+      font-size: 12px; color: #999;
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+    .method-insight strong { color: #facc15; }
+
     /* ===== Content Hub ===== */
     .content-tabs { display: flex; gap: 4px; margin-bottom: 24px; }
     .content-tab {
@@ -582,6 +697,7 @@
       .carousel-arrow.next { right: 0; }
       .timeline-node { width: 180px; padding: 0 10px; }
       .project-card { padding: 20px; }
+      .method-flow { font-size: 10px; gap: 4px; }
     }
   </style>
 </head>
@@ -596,8 +712,8 @@
       <div class="nav-links">
         <a href="#home" class="active">[首页 / Home]</a>
         <a href="#projects">[项目 / Projects]</a>
+        <a href="#methodology">[方法论 / Methodology]</a>
         <a href="#timeline">[历程 / Story]</a>
-        <a href="#content">[仓库 / Database]</a>
       </div>
     </div>
   </nav>
@@ -728,6 +844,7 @@
             <span class="tech-badge">SOP标准化</span>
             <span class="tech-badge">AI翻译本地化</span>
           </div>
+          <a href="#methodology" class="project-link">查看方法论框架 · View Methodology <span class="arrow">→</span></a>
         </div>
 
           </div><!-- .carousel-track -->
@@ -849,11 +966,144 @@
 
     <hr class="section-divider">
 
+    <!-- Methodology Section -->
+    <section id="methodology">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">// 03</span>
+          <h2 class="section-title-cn">方法论框架</h2>
+          <span class="section-title-en">Methodology</span>
+          <hr class="section-line">
+        </div>
+        <p class="section-subtitle">
+          海外短视频内容增长系统 · Content Growth System for Global Short-Video
+        </p>
+
+        <!-- Core Thesis -->
+        <div class="method-block">
+          <div class="method-kicker">核心认知 · Core Thesis</div>
+          <p class="method-highlight">
+            内容增长不是创意问题，而是系统问题。<br>决定上限的四个系统能力：<strong>内容筛选 → 生产标准化 → 数据反馈闭环 → 跨文化适配</strong>
+          </p>
+          <p class="method-highlight-en">
+            Content growth is a systems problem, not a creativity problem. The ceiling is set by four capabilities: content curation, standardized production, data feedback loops, and cross-cultural adaptation.
+          </p>
+        </div>
+
+        <!-- Module 1 -->
+        <div class="method-module">
+          <div class="method-module-head">
+            <span class="method-num">模块一</span>
+            <span class="method-module-title">内容生产系统 · Content Operating System</span>
+          </div>
+          <div class="method-flow">
+            <span>选题筛选</span><span class="method-arrow">→</span><span>信息补齐</span><span class="method-arrow">→</span><span>AI 初稿</span><span class="method-arrow">→</span><span>本地化优化</span><span class="method-arrow">→</span><span>剪辑制作</span><span class="method-arrow">→</span><span>质检验收</span>
+          </div>
+          <div class="method-grid">
+            <span class="method-tag">最小信息包准入制</span>
+            <span class="method-tag">SOP 双版本 V1/V2</span>
+            <span class="method-tag">任务模板标准化</span>
+            <span class="method-tag">跨剪辑统一规范</span>
+            <span class="method-tag">生产前完整性校验</span>
+          </div>
+          <p class="method-essence">用结构降低沟通成本，用模板减少人为波动 ——「内容中台化」的雏形。</p>
+        </div>
+
+        <!-- Module 2 -->
+        <div class="method-module">
+          <div class="method-module-head">
+            <span class="method-num">模块二</span>
+            <span class="method-module-title">数据评估模型 · Content Analytics Framework</span>
+          </div>
+          <div class="method-tiers">
+            <span class="tier tier-hot">爆款层</span>
+            <span class="tier tier-potential">潜力层</span>
+            <span class="tier tier-normal">普通层</span>
+            <span class="tier tier-low">低效层</span>
+          </div>
+          <div class="method-indicators">
+            <div class="indicator"><span class="ind-label">主指标</span><span class="ind-val main">播放量</span><span class="ind-note">流量入口</span></div>
+            <div class="indicator"><span class="ind-label">质量指标</span><span class="ind-val quality">完播率</span><span class="ind-note">质量核心</span></div>
+            <div class="indicator"><span class="ind-label">辅助指标</span><span class="ind-val">平均观看时长</span><span class="ind-note">内容吸附力</span></div>
+            <div class="indicator"><span class="ind-label">辅助指标</span><span class="ind-val">互动率</span><span class="ind-note">兴趣强度</span></div>
+          </div>
+          <p class="method-insight">
+            关键洞察：<strong>播放量高 ≠ 内容成功</strong>，完播率才是真正的质量指标。<br>
+            诊断矩阵：播放高+完播低→标题好，结构差 | 播放中+完播高→质量好，分发不足 | 双高→可复制 | 双低→淘汰
+          </p>
+          <p class="method-essence">一种自然 A/B 实验思维 —— 用数据替代主观判断。</p>
+        </div>
+
+        <!-- Module 3 -->
+        <div class="method-module">
+          <div class="method-module-head">
+            <span class="method-num">模块三</span>
+            <span class="method-module-title">跨文化适配系统 · Cross-Cultural Fit Engine</span>
+          </div>
+          <div class="method-grid">
+            <span class="method-tag">标题：明星名+情绪叙事 优于 文化梗</span>
+            <span class="method-tag">脚本：成长逆袭→先结果后回溯</span>
+            <span class="method-tag">盘点类结构适配海外</span>
+            <span class="method-tag">情绪驱动型表现更稳定</span>
+            <span class="method-tag">韩综梗在英语圈失效</span>
+          </div>
+          <p class="method-essence">跨文化不是翻译问题，是<strong>认知结构</strong>问题 —— 出海不是直接把中文翻译成英文，而是用当地人的逻辑重构内容。</p>
+        </div>
+
+        <!-- Module 4 -->
+        <div class="method-module">
+          <div class="method-module-head">
+            <span class="method-num">模块四</span>
+            <span class="method-module-title">资源优化系统 · Resource Optimization</span>
+          </div>
+          <div class="method-grid">
+            <span class="method-tag">选题决定上限</span>
+            <span class="method-tag">剪辑是放大器</span>
+            <span class="method-tag">高潜力内容 → 最优剪辑师</span>
+            <span class="method-tag">剪辑分层管理</span>
+            <span class="method-tag">数据驱动资源再分配</span>
+          </div>
+          <p class="method-essence">用数据决定资源分配，而不是用主观关系。</p>
+        </div>
+
+        <!-- Module 5 -->
+        <div class="method-module">
+          <div class="method-module-head">
+            <span class="method-num">模块五</span>
+            <span class="method-module-title">趋势借力系统 · Trend Leverage System</span>
+          </div>
+          <div class="method-grid">
+            <span class="method-tag">Billboard / Rolling Stone 信源追踪</span>
+            <span class="method-tag">明星数据监测</span>
+            <span class="method-tag">热点窗口捕捉</span>
+            <span class="method-tag">流量峰值借势</span>
+          </div>
+          <p class="method-essence">热点是流量放大器，不是内容核心 —— 借势而非依赖。</p>
+        </div>
+
+        <!-- Summary -->
+        <div class="method-block" style="margin-top: 32px;">
+          <div class="method-kicker">框架本质 · The Framework</div>
+          <p style="font-size:14px;color:#ccc;line-height:1.8;">
+            <strong>L1 系统层：</strong>内容流程 + SOP + 信息包机制<br>
+            <strong>L2 决策层：</strong>四层评估模型 + 完播率质量指标体系<br>
+            <strong>L3 增长层：</strong>跨文化适配 + 热点借力 + 资源优化<br><br>
+            一句话概括：通过<strong>标准化生产 + 数据分层决策 + 跨文化重构 + 资源优化</strong>，实现海外内容的可复制增长系统。
+          </p>
+          <p style="font-size:11px;color:#555;margin-top:6px;">
+            Through standardized production + data-driven decisions + cross-cultural restructuring + resource optimization — a replicable growth system for global content.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider">
+
     <!-- Content Hub -->
     <section id="content">
       <div class="container">
         <div class="section-header">
-          <span class="section-number">// 03</span>
+          <span class="section-number">// 04</span>
           <h2 class="section-title-cn">内容仓库</h2>
           <span class="section-title-en">Database</span>
           <hr class="section-line">
@@ -927,7 +1177,7 @@
     <section id="feed">
       <div class="container">
         <div class="section-header">
-          <span class="section-number">// 04</span>
+          <span class="section-number">// 05</span>
           <h2 class="section-title-cn">信息摄入</h2>
           <span class="section-title-en">Feed My Brain</span>
           <hr class="section-line">
