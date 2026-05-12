@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>方法论框架 — 吴治君</title>
+  <meta name="description" content="海外短视频内容增长方法论：内容生产系统、数据评估模型、跨文化适配、资源优化、趋势借力。Content Growth Methodology for Global Short-Video.">
+  <style>
+    @font-face {
+      font-family: 'Geist';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Geist';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-sans/Geist-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: 'Geist Mono';
+      src: url('https://cdn.jsdelivr.net/npm/geist@1.3.1/dist/fonts/geist-mono/GeistMono-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.19/files/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+      font-weight: 400;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Geist', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 768px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px; color: #fff;
+    }
+    .nav-logo .dollar { color: #4ade80; }
+    .back-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: #888;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #fff; }
+
+    /* Page Header */
+    .page-header {
+      padding-top: 120px; padding-bottom: 40px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 28px; font-weight: 700; color: #fff;
+      margin-bottom: 8px;
+    }
+    .page-header .sub {
+      font-size: 13px; color: #555;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 4px;
+    }
+    .page-header .scope {
+      font-size: 13px; color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Section */
+    .module-section {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .module-section:first-of-type { border-top: none; }
+
+    /* Module Header */
+    .module-header {
+      margin-bottom: 24px;
+    }
+    .module-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: #4ade80;
+      background: rgba(74,222,128,0.08);
+      padding: 2px 8px; border-radius: 3px;
+      display: inline-block; margin-bottom: 8px;
+    }
+    .module-header h2 {
+      font-size: 20px; font-weight: 700; color: #fff;
+      margin-bottom: 4px;
+    }
+    .module-header .module-sub {
+      font-size: 12px; color: #555;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Core Highlight */
+    .highlight-block {
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .highlight-block p {
+      font-size: 15px; color: #e0e0e0;
+      line-height: 1.9;
+    }
+    .highlight-block strong { color: #4ade80; }
+    .highlight-block .en {
+      font-size: 12px; color: #555;
+      margin-top: 6px; line-height: 1.6;
+    }
+
+    /* Flow */
+    .flow-row {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; color: #ccc;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .flow-row .arrow { color: #4ade80; }
+
+    /* Tags */
+    .tag-grid {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #aaa;
+    }
+
+    /* Tiers */
+    .tier-row {
+      display: flex; gap: 8px; margin-bottom: 16px;
+    }
+    .tier {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; padding: 4px 12px;
+      border-radius: 4px;
+    }
+    .tier.hot { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    .tier.potential { background: rgba(250,204,21,0.1); color: #facc15; border: 1px solid rgba(250,204,21,0.2); }
+    .tier.normal { background: rgba(96,165,250,0.1); color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); }
+    .tier.low { background: rgba(136,136,136,0.1); color: #888; border: 1px solid rgba(136,136,136,0.15); }
+
+    /* Indicators */
+    .ind-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .ind-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .ind-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; color: #555; min-width: 56px;
+    }
+    .ind-val {
+      font-weight: 700; color: #e0e0e0; min-width: 100px;
+    }
+    .ind-val.main { color: #4ade80; }
+    .ind-val.quality { color: #facc15; }
+    .ind-note { font-size: 10px; color: #555; }
+
+    /* Insight */
+    .insight {
+      font-size: 13px; color: #999;
+      line-height: 1.9;
+      margin-bottom: 8px;
+    }
+    .insight strong { color: #facc15; }
+    .insight-block em { color: #4ade80; font-style: normal; }
+
+    /* Essence */
+    .essence {
+      font-size: 12px; color: #666;
+      line-height: 1.7;
+      margin-top: 12px;
+      padding-left: 12px;
+      border-left: 2px solid rgba(74,222,128,0.15);
+    }
+
+    /* Summary */
+    .summary {
+      background: #0d0d0d;
+      border: 1px solid rgba(74,222,128,0.1);
+      border-radius: 10px;
+      padding: 24px;
+      margin-top: 40px;
+    }
+    .summary h3 {
+      font-size: 16px; color: #4ade80;
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 16px;
+    }
+    .summary p {
+      font-size: 14px; color: #ccc;
+      line-height: 1.9;
+    }
+    .summary p strong { color: #4ade80; }
+    .summary .en {
+      font-size: 11px; color: #555;
+      margin-top: 10px; line-height: 1.6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 60px 0 40px;
+    }
+    footer .back {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: #888;
+      transition: color 0.2s;
+    }
+    footer .back:hover { color: #fff; }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .page-header h1 { font-size: 22px; }
+      .flow-row { font-size: 10px; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="dollar">$</span> wuzhijun
+      </a>
+      <a href="index.html" class="back-link">← 返回首页 / Back</a>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1>海外短视频内容增长方法论</h1>
+      <p class="sub">Content Growth Methodology for Global Short-Video</p>
+      <p class="scope">适用于 TikTok 英语圈娱乐垂类 · English-Speaking Entertainment Vertical</p>
+    </div>
+  </header>
+
+  <!-- Core Thesis -->
+  <section class="module-section">
+    <div class="container">
+      <div class="highlight-block">
+        <p>
+          内容增长<strong>不是创意问题</strong>，而是<strong>系统问题</strong>。<br>
+          决定上限的四个系统能力：内容筛选机制 → 生产流程标准化 → 数据反馈闭环 → 跨文化适配能力
+        </p>
+        <p class="en">
+          Content growth is a systems problem, not a creativity problem. The ceiling is set by four capabilities: content curation, standardized production, data feedback loops, and cross-cultural adaptation.
+        </p>
+      </div>
+      <p style="font-size:13px;color:#c0c0c0;text-align:center;">
+        如果没有系统，内容靠「感觉」；有系统，内容靠「验证」。
+      </p>
+    </div>
+  </section>
+
+  <!-- Module 1: Content Operating System -->
+  <section class="module-section" id="sys">
+    <div class="container">
+      <div class="module-header">
+        <span class="module-num">模块一 · Module 1</span>
+        <h2>内容生产系统</h2>
+        <span class="module-sub">Content Operating System</span>
+      </div>
+
+      <p style="font-size:14px;color:#ccc;margin-bottom:20px;line-height:1.8;">
+        目标：把内容生产从「人盯人」变成「流程驱动」。
+      </p>
+
+      <div class="flow-row">
+        <span>选题筛选</span><span class="arrow">→</span>
+        <span>信息补齐</span><span class="arrow">→</span>
+        <span>AI 初稿生成</span><span class="arrow">→</span>
+        <span>本地化优化</span><span class="arrow">→</span>
+        <span>剪辑制作</span><span class="arrow">→</span>
+        <span>质检验收</span>
+      </div>
+
+      <div class="tag-grid">
+        <span class="tag">最小信息包准入制</span>
+        <span class="tag">SOP V1/V2 双版本管理</span>
+        <span class="tag">任务模板标准化</span>
+        <span class="tag">跨剪辑统一规范</span>
+        <span class="tag">生产前完整性校验</span>
+      </div>
+
+      <div class="essence">
+        本质：用结构降低沟通成本，用模板减少人为波动，用流程替代经验依赖 —— 这是「内容中台化」的雏形。
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 2: Content Analytics -->
+  <section class="module-section" id="analytics">
+    <div class="container">
+      <div class="module-header">
+        <span class="module-num">模块二 · Module 2</span>
+        <h2>数据驱动评估模型</h2>
+        <span class="module-sub">Content Analytics Framework</span>
+      </div>
+
+      <p style="font-size:14px;color:#ccc;margin-bottom:20px;line-height:1.8;">
+        目标：解决「什么内容值得继续做」。
+      </p>
+
+      <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#555;margin-bottom:12px;">四层内容分级模型 · 4-Tier Content Classification</p>
+      <div class="tier-row">
+        <span class="tier hot">爆款层</span>
+        <span class="tier potential">潜力层</span>
+        <span class="tier normal">普通层</span>
+        <span class="tier low">低效层</span>
+      </div>
+
+      <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#555;margin-bottom:12px;">核心指标体系 · Key Metrics</p>
+      <div class="ind-list">
+        <div class="ind-row">
+          <span class="ind-lbl">主指标</span>
+          <span class="ind-val main">播放量</span>
+          <span class="ind-note">流量入口 · Traffic Entry</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-lbl">质量指标</span>
+          <span class="ind-val quality">完播率</span>
+          <span class="ind-note">质量核心 · Quality Core</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-lbl">辅助指标</span>
+          <span class="ind-val">平均观看时长</span>
+          <span class="ind-note">内容吸附力 · Retention</span>
+        </div>
+        <div class="ind-row">
+          <span class="ind-lbl">辅助指标</span>
+          <span class="ind-val">互动率</span>
+          <span class="ind-note">兴趣强度 · Interest</span>
+        </div>
+      </div>
+
+      <div class="insight">
+        <strong>播放量高 ≠ 内容成功</strong><br>
+        完播率才是真正的质量指标。
+      </div>
+
+      <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#555;margin-bottom:8px;">诊断矩阵 · Diagnostic Matrix</p>
+      <div class="insight">
+        播放高 + 完播低 → <em>标题吸引但内容结构失败</em><br>
+        播放中等 + 完播高 → <em>内容质量高但分发不足</em><br>
+        双高 → <em>可复制方向</em><br>
+        双低 → <em>淘汰</em>
+      </div>
+
+      <div class="essence">
+        本质：用数据替代主观判断，用结构性指标替代情绪判断 —— 一种「自然 A/B 实验思维」。
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 3: Cross-Cultural -->
+  <section class="module-section" id="culture">
+    <div class="container">
+      <div class="module-header">
+        <span class="module-num">模块三 · Module 3</span>
+        <h2>跨文化内容适配系统</h2>
+        <span class="module-sub">Cross-Cultural Fit Engine</span>
+      </div>
+
+      <div class="highlight-block">
+        <p>
+          做海外内容，最大误区是：<strong>直接翻译</strong>。<br>
+          真正有效的是：<strong>结构重构</strong>。
+        </p>
+        <p class="en">
+          The biggest mistake in global content: direct translation. What actually works: structural restructuring.
+        </p>
+      </div>
+
+      <p style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#555;margin-bottom:8px;">核心适配逻辑 · Core Adaptation Logic</p>
+      <div class="tag-grid">
+        <span class="tag">标题：明星名+情绪叙事 &gt; 文化梗</span>
+        <span class="tag">脚本：成长逆袭→先结果后回溯</span>
+        <span class="tag">盘点类结构天然适配海外</span>
+        <span class="tag">情绪驱动型表现更稳定</span>
+        <span class="tag">韩综梗在英语圈完全失效</span>
+      </div>
+
+      <div class="essence">
+        本质：跨文化不是翻译问题，是<strong>认知结构</strong>问题。出海不是直接把中文译成英文，而是用当地人的逻辑重构内容。
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 4: Resource Optimization -->
+  <section class="module-section" id="resource">
+    <div class="container">
+      <div class="module-header">
+        <span class="module-num">模块四 · Module 4</span>
+        <h2>资源优化与组织效率模型</h2>
+        <span class="module-sub">Resource Optimization</span>
+      </div>
+
+      <p style="font-size:14px;color:#ccc;margin-bottom:20px;line-height:1.8;">
+        内容系统成熟后，重点不再是「多做」，而是「优先级分配」。
+      </p>
+
+      <div class="tag-grid">
+        <span class="tag">选题决定上限</span>
+        <span class="tag">剪辑是放大器</span>
+        <span class="tag">高潜力内容优先匹配最优资源</span>
+        <span class="tag">剪辑分层管理</span>
+        <span class="tag">优先级派单机制</span>
+        <span class="tag">数据反馈驱动资源再分配</span>
+      </div>
+
+      <div class="essence">
+        本质：用数据决定资源，而不是用主观关系。
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 5: Trend Leverage -->
+  <section class="module-section" id="trend">
+    <div class="container">
+      <div class="module-header">
+        <span class="module-num">模块五 · Module 5</span>
+        <h2>趋势与热点借力系统</h2>
+        <span class="module-sub">Trend Leverage System</span>
+      </div>
+
+      <div class="tag-grid">
+        <span class="tag">行业信源追踪（Billboard / Rolling Stone / NME）</span>
+        <span class="tag">明星数据监测</span>
+        <span class="tag">热点窗口捕捉</span>
+        <span class="tag">流量峰值借势策略</span>
+      </div>
+
+      <div class="highlight-block" style="margin-top:20px;">
+        <p>
+          热点是<strong>流量放大器</strong>，不是内容核心。<br>
+          借势而非依赖。
+        </p>
+        <p class="en">
+          Trends are traffic amplifiers, not the content core. Leverage, don't depend.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Framework -->
+  <section class="module-section">
+    <div class="container">
+      <div class="summary">
+        <h3>完整框架 · The Full Framework</h3>
+        <p>
+          <strong>L1 系统层：</strong>内容流程 + SOP + 信息包机制<br>
+          <strong>L2 决策层：</strong>四层评估模型 + 完播率质量指标体系<br>
+          <strong>L3 增长层：</strong>跨文化适配 + 热点借力 + 资源优化
+        </p>
+        <p style="margin-top:12px;">
+          一句话概括：通过<strong>标准化生产 + 数据分层决策 + 跨文化重构 + 资源优化</strong>，实现海外内容的可复制增长系统。
+        </p>
+        <p class="en">
+          Through standardized production + data-driven decisions + cross-cultural restructuring + resource optimization — a replicable growth system for global content.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <a href="index.html" class="back">← 返回首页 · Back to Home</a>
+    </div>
+  </footer>
+</body>
+</html>
